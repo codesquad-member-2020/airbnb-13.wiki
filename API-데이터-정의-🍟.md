@@ -1,0 +1,84 @@
+# 에어비앤비 프로젝트 api
+
+# API 데이터 정의
+
+## 숙소 데이터
+
+```json
+{
+	"superHost" : true, 
+	"location": "seoul",
+	"title": "High-End Studio! ~ In the heart of Seoul", 
+	"price": 50000, 
+	"reviewScore": 9.8, 
+	"thumbnail": "https://a0.muscache.com/im/pictures/64453da3-bd55-4957-9f7f-faad648b4185.jpg?aki_policy=xx_large", 
+	"totalPrice": 50000
+}
+```
+
+## 요금
+
+```json
+{
+	"averagePrice": 1400000000, 
+	"price": [
+		10000, 
+		20000, 
+		23000, 
+		24000, 
+		30000, 
+		45000, 
+		50000, 
+		51000, 
+		52000, 
+		100000
+	]
+}
+```
+
+## 예약 화면
+
+```json
+{
+	"price": 75000, 
+	"checkIn": "2020-10-10", 
+	"checkOut": "2020-10-11",
+	"guestCount": 4, 
+	"cleaningFee": 5000, 
+	"serviceFee": 5000, 
+	"occupancyFee": 5000, 
+	"totalPrice": 90000
+}
+```
+
+## 예약하기
+
+요청 json 형식 
+
+```json
+{
+	"adult": 2, 
+	"child": 1, 
+	"infant": 1, 
+	"checkIn": "2020-10-10", 
+	"checkOut": "2020-10-11",
+}
+```
+
+## 마이페이지
+
+```json
+{
+	"title": "코드스쿼드",
+	"location": "836-24 Yeoksam-dong, Gangnam-gu, Seoul", 
+	"thumbnail": "https://a0.muscache.com/im/pictures/64453da3-bd55-4957-9f7f-faad648b4185.jpg?aki_policy=xx_large", 
+	"checkIn": "2020-10-10", 
+	"checkOut": "2020-10-11", 
+	"guestCount": {
+		"adult": 2, 
+		"child": 1, 
+		"infant": 1
+	}, 
+	"totalPrice": 90000
+}
+```
