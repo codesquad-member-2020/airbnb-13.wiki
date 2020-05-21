@@ -4,6 +4,8 @@
 
 ## 숙소 데이터
 
+`GET` http://3.34.159.241/api/rooms 
+
 ```json
 {
 	"superHost" : true, 
