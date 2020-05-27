@@ -14,7 +14,8 @@
 	"price": 50000, 
 	"reviewScore": 9.8, 
 	"thumbnail": "https://a0.muscache.com/im/pictures/64453da3-bd55-4957-9f7f-faad648b4185.jpg?aki_policy=xx_large", 
-	"totalPrice": 50000
+	"totalPrice": 50000,
+        "discountedPrice": 45000
 }
 ```
 
@@ -24,17 +25,30 @@
 {
 	"averagePrice": 1400000000, 
 	"price": [
-		10000, 
-		20000, 
-		23000, 
-		24000, 
-		30000, 
-		45000, 
-		50000, 
-		51000, 
-		52000, 
-		100000
-	]
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+	],
+    "minPrice": 100,
+    "maxPrice": 1000,
+    "priceGap": 100
 }
 ```
 
