@@ -4,7 +4,19 @@
 
 ## 숙소 데이터
 
-`GET` http://3.34.159.241/api/rooms 
+`GET` http://13.124.68.34/api/rooms?page=1
+
+- Param추가
+  - adults
+  - children
+  - infants
+  - checkin
+  - checkout
+  - minimum-price
+  - maximum-price
+
+예시) http://13.124.68.34/api/rooms?page=1&adults=1&children=1&infants=1&checkin=2020-01-01&checkout=2020-01-05&minimum-price=10&maximum-price=100
+
 
 ```json
 {
