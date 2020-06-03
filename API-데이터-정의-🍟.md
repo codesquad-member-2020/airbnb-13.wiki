@@ -106,7 +106,7 @@ OK
 
 
 ## 마이페이지
-
+`GET` http://13.124.68.34/api/my-page
 ```json
 {
 	"title": "코드스쿼드",
