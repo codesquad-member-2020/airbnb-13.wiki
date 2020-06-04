@@ -2,9 +2,9 @@
 
 # API 데이터 정의
 
-## 숙소 데이터
+## 요금 + 숙소 데이터
 
-`GET` http://13.124.68.34/api/rooms?page=1
+`GET` http://3.34.159.241/api/rooms?page=1
 
 - Param추가
   - adults
@@ -15,79 +15,107 @@
   - minimum-price
   - maximum-price
 
-예시) http://13.124.68.34/api/rooms?page=1&adults=1&children=1&infants=1&checkin=2020-01-01&checkout=2020-01-05&minimum-price=10&maximum-price=100
-
-
-```json
-{
-	"superHost" : true, 
-	"location": "seoul",
-	"title": "High-End Studio! ~ In the heart of Seoul", 
-	"price": 50000, 
-	"reviewScore": 9.8, 
-	"thumbnail": "https://a0.muscache.com/im/pictures/64453da3-bd55-4957-9f7f-faad648b4185.jpg?aki_policy=xx_large", 
-	"totalPrice": 50000,
-        "discountedPrice": 45000
-}
-```
-
-## 요금
+예시) http://3.34.159.241/api/rooms?page=1&adults=1&children=1&infants=1&checkin=2020-01-01&checkout=2020-01-05&minimum-price=10&maximum-price=100
 
 ```json
 {
-	"averagePrice": 1400000000, 
-	"price": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12,
-        13,
-        14,
-        15,
-        16,
-        17,
-        18,
-        19,
-        20
-	],
-    "minPrice": 100,
-    "maxPrice": 1000,
-    "priceGap": 100
+    "price": {
+        "price": [
+            2,
+            1,
+            3,
+            8,
+            3,
+            17,
+            15,
+            21,
+            37,
+            37,
+            52,
+            40,
+            70,
+            71,
+            120,
+            22,
+            16,
+            0,
+            0,
+            0
+        ],
+        "averagePrice": 76,
+        "minPrice": 18,
+        "maxPrice": 100,
+        "priceGap": 5
+    },
+    "room": [
+        {
+            "id": 1,
+            "superHost": false,
+            "location": "Seattle",
+            "title": "Stylish Queen Anne Apartment",
+            "price": 85,
+            "reviewScore": 10.0,
+            "thumbnail": "https://a1.muscache.com/ac/pictures/67560560/cfe47d69_original.jpg?interpolation=lanczos-none&size=large_cover&output-format=jpg&output-quality=70",
+            "discountPrice": null,
+            "totalPrice": 340
+        },
+        {
+            "id": 4,
+            "superHost": false,
+            "location": "Seattle",
+            "title": "Queen Anne Chateau",
+            "price": 100,
+            "reviewScore": 0.0,
+            "thumbnail": "https://a0.muscache.com/ac/pictures/94146944/6302c803_original.jpg?interpolation=lanczos-none&size=large_cover&output-format=jpg&output-quality=70",
+            "discountPrice": null,
+            "totalPrice": 400
+        }],
+
 }
 ```
 
-## 예약 화면
+## 예약 화면 미리보기 (미구현)
+
 숙소를 클릭시 
 
-`GET` http://13.124.68.34/api/rooms/{id}
+쿠키가 있을 때만 적용
+
+Param 반드시 추가
+
+- adults
+- children
+- infants
+- checkin
+- checkout
+
+`GET` http://3.34.159.241/api/rooms/{id}/adults=1&children=1&infants=1&checkin=2020-01-01&checkout=2020-01-05
 
 id는 숙소의 id
 
 ```json
 {
-	"price": 75000, 
-	"checkIn": "2020-10-10", 
-	"checkOut": "2020-10-11",
-	"guestCount": 4, 
-	"cleaningFee": 5000, 
-	"serviceFee": 5000, 
-	"occupancyFee": 5000, 
-	"totalPrice": 90000
+    "price": 85,
+    "checkIn": "2020-01-01",
+    "checkOut": "2020-01-05",
+    "guestCount": 3,
+    "cleaningFee": 0,
+    "serviceFee": 4,
+    "occupancyFee": 4,
+    "totalPrice": 348
 }
 ```
 
-## 예약하기
-예약 버튼 누를 시 (클라이언트에서 서버로)
 
-`POST` http://13.124.68.34/api/rooms/{id}
+
+
+
+## 예약하기
+
+예약 버튼 누를 시 (클라이언트에서 서버로) 
+
+쿠키가 있을 때만 적용
+
+`POST` http://3.34.159.241/api/rooms/{id}
 
 ```json
 {
@@ -100,25 +128,48 @@ id는 숙소의 id
 ```
 
 응답
+
 ```
 OK
 ```
 
 
+
 ## 마이페이지
-`GET` http://13.124.68.34/api/my-page
-```json
-{
-	"title": "코드스쿼드",
-	"location": "836-24 Yeoksam-dong, Gangnam-gu, Seoul", 
-	"thumbnail": "https://a0.muscache.com/im/pictures/64453da3-bd55-4957-9f7f-faad648b4185.jpg?aki_policy=xx_large", 
-	"checkIn": "2020-10-10", 
-	"checkOut": "2020-10-11", 
-	"guestCount": {
-		"adult": 2, 
-		"child": 1, 
-		"infant": 1
-	}, 
-	"totalPrice": 90000
-}
+
+쿠키가 있을 때만 적용
+
+유저가 여러개의 예약이 가능
+
+`GET` http://3.34.159.241/api/my-page
+
+``` json
+[
+    {
+        "title": "Stylish Queen Anne Apartment",
+        "location": "Seattle",
+        "thumbnail": "https://a1.muscache.com/ac/pictures/67560560/cfe47d69_original.jpg?interpolation=lanczos-none&size=large_cover&output-format=jpg&output-quality=70",
+        "checkIn": "2020-01-01",
+        "checkOut": "2020-01-02",
+        "guestCount": {
+            "adult": 1,
+            "child": 1,
+            "infant": 3
+        },
+        "totalPrice": 85
+    },
+    {
+        "title": "New Modern House-Amazing water view",
+        "location": "Seattle",
+        "thumbnail": "https://a2.muscache.com/ac/pictures/b4324e0f-a41b-4614-85a5-0e58c1983b99.jpg?interpolation=lanczos-none&size=large_cover&output-format=jpg&output-quality=70",
+        "checkIn": "2020-02-01",
+        "checkOut": "2020-02-05",
+        "guestCount": {
+            "adult": 1,
+            "child": 1,
+            "infant": 0
+        },
+        "totalPrice": 3900
+    }
+]
 ```
