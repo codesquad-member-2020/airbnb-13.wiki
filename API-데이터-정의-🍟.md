@@ -2,6 +2,18 @@
 
 # API 데이터 정의
 
+## 로그인
+
+http://3.34.159.241/api/github-login
+
+
+
+## 로그아웃
+
+http://3.34.159.241/api/logout
+
+
+
 ## 요금 + 숙소 데이터
 
 `GET` http://3.34.159.241/api/rooms?page=1
