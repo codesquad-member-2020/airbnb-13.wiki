@@ -131,9 +131,9 @@ id는 숙소의 id
 
 ```json
 {
-	"adult": 2, 
-	"child": 1, 
-	"infant": 1, 
+	"adults": 2, 
+	"children": 1, 
+	"infants": 1, 
 	"checkIn": "2020-10-10", 
 	"checkOut": "2020-10-11",
 }
