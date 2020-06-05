@@ -100,7 +100,7 @@ Param 반드시 추가
 - checkin
 - checkout
 
-`GET` http://3.34.159.241/api/rooms/{id}/adults=1&children=1&infants=1&checkin=2020-01-01&checkout=2020-01-05
+`GET` http://3.34.159.241/api/rooms/{id}?adults=1&children=1&infants=1&checkin=2020-01-01&checkout=2020-01-05
 
 id는 숙소의 id
 
